@@ -90,7 +90,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6.4.0
       - name: Native API frameworks and common tests
         run: native/scripts/gradle.sh :shared-api:iosSimulatorArm64Test :shared-api:linkDebugFrameworkIosSimulatorArm64 :shared-api:linkDebugFrameworkIosArm64
-      - name: Pick an existing iOS 27 iPhone simulator
+      - name: Pick an existing iOS 27 iPhone simulator (27.0 first)
         id: sim
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
@@ -99,7 +99,8 @@ jobs:
           import itertools, sys
           print("iOS runtimes:", sorted(k for k in devices if ".iOS-" in k), file=sys.stderr)
           version = lambda key: [int(part) for part in itertools.takewhile(str.isdigit, key.rsplit("iOS-", 1)[1].split("-"))]
-          for key in sorted((k for k in devices if ".iOS-27-" in k), key=version, reverse=True):
+          # Prefer iOS 27.0, the local validation runtime; system dialogs differ in later 27.x.
+          for key in sorted((k for k in devices if ".iOS-27-" in k), key=lambda k: (version(k) != [27, 0], [-part for part in version(k)])):
               phones = sorted((d for d in devices[key] if d["name"].startswith("iPhone")), key=lambda d: (d["name"] != "iPhone 17 Pro", d["name"]))
               if phones:
                   print("runtime=" + ".".join(map(str, version(key))))
