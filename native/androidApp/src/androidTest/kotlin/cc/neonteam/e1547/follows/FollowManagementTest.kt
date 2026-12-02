@@ -86,6 +86,8 @@ class FollowManagementTest {
         compose.onAllNodesWithContentDescription("Subscription actions")[0].performClick()
         compose.onNodeWithText("Edit lists").performClick()
         compose.onNodeWithText("Notify").performTextReplacement("")
+        // Short screens compose later list fields only after scrolling, as a user would.
+        compose.onNode(hasScrollToIndexAction() and hasAnyAncestor(isDialog())).performScrollToNode(hasText("Subscribe"))
         compose.onNodeWithText("Subscribe").performTextReplacement("bird\nwolf score:>10")
         compose.onNode(hasScrollToIndexAction() and hasAnyAncestor(isDialog())).performScrollToNode(hasText("Bookmarks"))
         compose.onNodeWithText("Bookmarks").performTextReplacement("cat rating:s\npool:123")

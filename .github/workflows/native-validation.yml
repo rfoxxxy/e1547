@@ -96,7 +96,9 @@ jobs:
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, subprocess
           devices = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "--json"]))["devices"]
-          version = lambda key: [int(part) for part in key.rsplit("iOS-", 1)[1].split("-")]
+          import itertools, sys
+          print("iOS runtimes:", sorted(k for k in devices if ".iOS-" in k), file=sys.stderr)
+          version = lambda key: [int(part) for part in itertools.takewhile(str.isdigit, key.rsplit("iOS-", 1)[1].split("-"))]
           for key in sorted((k for k in devices if ".iOS-27-" in k), key=version, reverse=True):
               phones = sorted((d for d in devices[key] if d["name"].startswith("iPhone")), key=lambda d: (d["name"] != "iPhone 17 Pro", d["name"]))
               if phones:
