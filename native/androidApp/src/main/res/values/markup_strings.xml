@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="markup_loading">Rendering text…</string>
+    <string name="markup_section">Section</string>
+    <string name="markup_expanded">Expanded</string>
+    <string name="markup_collapsed">Collapsed</string>
+    <string name="markup_spoiler">Spoiler</string>
+    <string name="markup_spoiler_show">Show spoiler</string>
+    <string name="markup_spoiler_hide">Hide spoiler</string>
+    <string name="markup_write">Write</string>
+    <string name="markup_preview">Preview</string>
+    <string name="markup_mode">Editor mode</string>
+    <string name="markup_placeholder">Your text here</string>
+    <string name="markup_draft">Message text</string>
+    <string name="markup_bold">Bold</string>
+    <string name="markup_italic">Italic</string>
+    <string name="markup_underline">Underline</string>
+    <string name="markup_strike">Strikethrough</string>
+    <string name="markup_quote">Quote</string>
+    <string name="markup_code">Code</string>
+    <string name="markup_link">Link</string>
+    <string name="markup_link_url">URL</string>
+    <string name="markup_insert">Insert</string>
+    <string name="markup_cancel">Cancel</string>
+</resources>

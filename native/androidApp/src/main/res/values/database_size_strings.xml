@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="database_size_title">Database size</string>
+    <string name="database_size_loading">Calculating…</string>
+    <string name="database_size_unavailable">Database file is unavailable.</string>
+    <string name="database_size_failed">Database size could not be read.</string>
+</resources>

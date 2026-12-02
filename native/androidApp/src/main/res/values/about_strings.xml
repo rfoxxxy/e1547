@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_native_icon">App icon</string>
+    <string name="about_native_version">Version %1$s (%2$d)</string>
+    <string name="about_native_description">A native Android client with independent on-device data, built from the e1547 project.</string>
+    <string name="about_native_release_notes">Release notes</string>
+    <string name="about_native_release_text">Initial native Android edition with browsing, media, community tools, local follows and history, durable tasks, settings and diagnostics.</string>
+    <string name="about_native_attribution">Original project</string>
+    <string name="about_native_original_source">Original e1547 source</string>
+    <string name="about_native_original_help">Artwork and project history from the original e1547 application.</string>
+    <string name="about_native_supporters">Original project supporters</string>
+    <string name="about_native_supporters_help">These supporters contributed to the original e1547 project. This list is bundled with the app and remains available offline.</string>
+    <string name="about_native_donors_empty">The bundled supporter list could not be loaded.</string>
+    <string name="about_native_licenses">Open-source licenses</string>
+    <string name="about_native_sqlite">SQLite</string>
+    <string name="about_native_public_domain">Public domain</string>
+    <string name="about_native_dependency_source">Project source</string>
+    <string name="about_native_developer_enabled">Developer options enabled</string>
+    <string name="about_native_failed">This resource could not be opened.</string>
+</resources>

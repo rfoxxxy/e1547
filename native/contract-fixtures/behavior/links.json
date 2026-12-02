@@ -1,0 +1,525 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "id": "link-001",
+      "source": {
+        "file": "test/app/data/link_test.dart",
+        "line": 11,
+        "basis": "existing-test-input; full result from lib/app/data/link.dart"
+      },
+      "input": {
+        "url": "/posts/123"
+      },
+      "expected": {
+        "type": "post",
+        "id": 123,
+        "query": null
+      }
+    },
+    {
+      "id": "link-002",
+      "source": {
+        "file": "test/app/data/link_test.dart",
+        "line": 11,
+        "basis": "existing-test-input; full result from lib/app/data/link.dart"
+      },
+      "input": {
+        "url": "/post/show/123"
+      },
+      "expected": {
+        "type": "post",
+        "id": 123,
+        "query": null
+      }
+    },
+    {
+      "id": "link-003",
+      "source": {
+        "file": "test/app/data/link_test.dart",
+        "line": 19,
+        "basis": "existing-test-input; full result from lib/app/data/link.dart"
+      },
+      "input": {
+        "url": "https://e621.net/posts/123"
+      },
+      "expected": {
+        "type": "post",
+        "id": 123,
+        "query": null
+      }
+    },
+    {
+      "id": "link-004",
+      "source": {
+        "file": "test/app/data/link_test.dart",
+        "line": 20,
+        "basis": "existing-test-input; full result from lib/app/data/link.dart"
+      },
+      "input": {
+        "url": "https://e926.net/posts/123"
+      },
+      "expected": {
+        "type": "post",
+        "id": 123,
+        "query": null
+      }
+    },
+    {
+      "id": "link-005",
+      "source": {
+        "file": "test/app/data/link_test.dart",
+        "line": 24,
+        "basis": "existing-test-input; full result from lib/app/data/link.dart"
+      },
+      "input": {
+        "url": "/posts?tags=cat"
+      },
+      "expected": {
+        "type": "post",
+        "id": null,
+        "query": {
+          "tags": "cat"
+        }
+      }
+    },
+    {
+      "id": "link-006",
+      "source": {
+        "file": "test/app/data/link_test.dart",
+        "line": 31,
+        "basis": "existing-test-input; full result from lib/app/data/link.dart"
+      },
+      "input": {
+        "url": "/posts"
+      },
+      "expected": {
+        "type": "post",
+        "id": null,
+        "query": null
+      }
+    },
+    {
+      "id": "link-007",
+      "source": {
+        "file": "test/app/data/link_test.dart",
+        "line": 37,
+        "basis": "existing-test-input; full result from lib/app/data/link.dart"
+      },
+      "input": {
+        "url": "/pools/12"
+      },
+      "expected": {
+        "type": "pool",
+        "id": 12,
+        "query": null
+      }
+    },
+    {
+      "id": "link-008",
+      "source": {
+        "file": "test/app/data/link_test.dart",
+        "line": 37,
+        "basis": "existing-test-input; full result from lib/app/data/link.dart"
+      },
+      "input": {
+        "url": "/pool/show/12"
+      },
+      "expected": {
+        "type": "pool",
+        "id": 12,
+        "query": null
+      }
+    },
+    {
+      "id": "link-009",
+      "source": {
+        "file": "test/app/data/link_test.dart",
+        "line": 45,
+        "basis": "existing-test-input; full result from lib/app/data/link.dart"
+      },
+      "input": {
+        "url": "/pools?search[name_matches]=cat"
+      },
+      "expected": {
+        "type": "pool",
+        "id": null,
+        "query": {
+          "search[name_matches]": "cat"
+        }
+      }
+    },
+    {
+      "id": "link-010",
+      "source": {
+        "file": "test/app/data/link_test.dart",
+        "line": 54,
+        "basis": "existing-test-input; full result from lib/app/data/link.dart"
+      },
+      "input": {
+        "url": "/users/albert"
+      },
+      "expected": {
+        "type": "user",
+        "id": "albert",
+        "query": null
+      }
+    },
+    {
+      "id": "link-011",
+      "source": {
+        "file": "test/app/data/link_test.dart",
+        "line": 60,
+        "basis": "existing-test-input; full result from lib/app/data/link.dart"
+      },
+      "input": {
+        "url": "/users/123"
+      },
+      "expected": {
+        "type": "user",
+        "id": 123,
+        "query": null
+      }
+    },
+    {
+      "id": "link-012",
+      "source": {
+        "file": "test/app/data/link_test.dart",
+        "line": 61,
+        "basis": "existing-test-input; full result from lib/app/data/link.dart"
+      },
+      "input": {
+        "url": "/user/show/9"
+      },
+      "expected": {
+        "type": "user",
+        "id": 9,
+        "query": null
+      }
+    },
+    {
+      "id": "link-013",
+      "source": {
+        "file": "test/app/data/link_test.dart",
+        "line": 67,
+        "basis": "existing-test-input; full result from lib/app/data/link.dart"
+      },
+      "input": {
+        "url": "/wiki_pages/cat"
+      },
+      "expected": {
+        "type": "wiki",
+        "id": "cat",
+        "query": null
+      }
+    },
+    {
+      "id": "link-014",
+      "source": {
+        "file": "test/app/data/link_test.dart",
+        "line": 73,
+        "basis": "existing-test-input; full result from lib/app/data/link.dart"
+      },
+      "input": {
+        "url": "/wiki_pages/123"
+      },
+      "expected": {
+        "type": "wiki",
+        "id": 123,
+        "query": null
+      }
+    },
+    {
+      "id": "link-015",
+      "source": {
+        "file": "test/app/data/link_test.dart",
+        "line": 77,
+        "basis": "existing-test-input; full result from lib/app/data/link.dart"
+      },
+      "input": {
+        "url": "/wiki_pages"
+      },
+      "expected": {
+        "type": "wiki",
+        "id": null,
+        "query": null
+      }
+    },
+    {
+      "id": "link-016",
+      "source": {
+        "file": "test/app/data/link_test.dart",
+        "line": 84,
+        "basis": "existing-test-input; full result from lib/app/data/link.dart"
+      },
+      "input": {
+        "url": "/forum_topics/5?page=2"
+      },
+      "expected": {
+        "type": "topic",
+        "id": 5,
+        "query": {
+          "page": "2"
+        }
+      }
+    },
+    {
+      "id": "link-017",
+      "source": {
+        "file": "test/app/data/link_test.dart",
+        "line": 91,
+        "basis": "existing-test-input; full result from lib/app/data/link.dart"
+      },
+      "input": {
+        "url": "/forum_topics"
+      },
+      "expected": {
+        "type": "topic",
+        "id": null,
+        "query": null
+      }
+    },
+    {
+      "id": "link-018",
+      "source": {
+        "file": "test/app/data/link_test.dart",
+        "line": 96,
+        "basis": "existing-test-input; full result from lib/app/data/link.dart"
+      },
+      "input": {
+        "url": "/forum_posts/7"
+      },
+      "expected": {
+        "type": "reply",
+        "id": 7,
+        "query": null
+      }
+    },
+    {
+      "id": "link-019",
+      "source": {
+        "file": "test/app/data/link_test.dart",
+        "line": 104,
+        "basis": "existing-test-input; full result from lib/app/data/link.dart"
+      },
+      "input": {
+        "url": "/artists/1"
+      },
+      "expected": null
+    },
+    {
+      "id": "link-020",
+      "source": {
+        "file": "test/app/data/link_test.dart",
+        "line": 105,
+        "basis": "existing-test-input; full result from lib/app/data/link.dart"
+      },
+      "input": {
+        "url": "/tags"
+      },
+      "expected": null
+    },
+    {
+      "id": "link-021",
+      "source": {
+        "file": "test/app/data/link_test.dart",
+        "line": 109,
+        "basis": "existing-test-input; full result from lib/app/data/link.dart"
+      },
+      "input": {
+        "url": "nonsense"
+      },
+      "expected": null
+    },
+    {
+      "id": "link-022",
+      "source": {
+        "file": "test/app/data/link_test.dart",
+        "line": 110,
+        "basis": "existing-test-input; full result from lib/app/data/link.dart"
+      },
+      "input": {
+        "url": ""
+      },
+      "expected": null
+    },
+    {
+      "id": "link-023",
+      "source": {
+        "file": "test/app/data/link_test.dart",
+        "line": 114,
+        "basis": "existing-test-input; full result from lib/app/data/link.dart"
+      },
+      "input": {
+        "url": "/posts/123/extra"
+      },
+      "expected": null
+    },
+    {
+      "id": "link-024",
+      "source": {
+        "file": "test/app/data/link_test.dart",
+        "line": 121,
+        "basis": "existing-test-input; full result from lib/app/data/link.dart"
+      },
+      "input": {
+        "url": "/post/show/123/artist_name"
+      },
+      "expected": {
+        "type": "post",
+        "id": 123,
+        "query": null
+      }
+    },
+    {
+      "id": "link-025",
+      "source": {
+        "file": "test/app/data/link_test.dart",
+        "line": 122,
+        "basis": "existing-test-input; full result from lib/app/data/link.dart"
+      },
+      "input": {
+        "url": "/post/view/123"
+      },
+      "expected": {
+        "type": "post",
+        "id": 123,
+        "query": null
+      }
+    },
+    {
+      "id": "link-026",
+      "source": {
+        "file": "test/app/data/link_test.dart",
+        "line": 123,
+        "basis": "existing-test-input; full result from lib/app/data/link.dart"
+      },
+      "input": {
+        "url": "/post/view/123/artist_name"
+      },
+      "expected": {
+        "type": "post",
+        "id": 123,
+        "query": null
+      }
+    },
+    {
+      "id": "link-027",
+      "source": {
+        "file": "test/app/data/link_test.dart",
+        "line": 124,
+        "basis": "existing-test-input; full result from lib/app/data/link.dart"
+      },
+      "input": {
+        "url": "/post/flag/123"
+      },
+      "expected": {
+        "type": "post",
+        "id": 123,
+        "query": null
+      }
+    },
+    {
+      "id": "link-028",
+      "source": {
+        "file": "test/app/data/link_test.dart",
+        "line": 133,
+        "basis": "existing-test-input; full result from lib/app/data/link.dart"
+      },
+      "input": {
+        "url": "/post?tags=cat"
+      },
+      "expected": {
+        "type": "post",
+        "id": null,
+        "query": {
+          "tags": "cat"
+        }
+      }
+    },
+    {
+      "id": "link-029",
+      "source": {
+        "file": "test/app/data/link_test.dart",
+        "line": 137,
+        "basis": "existing-test-input; full result from lib/app/data/link.dart"
+      },
+      "input": {
+        "url": "/pool"
+      },
+      "expected": {
+        "type": "pool",
+        "id": null,
+        "query": null
+      }
+    },
+    {
+      "id": "link-030",
+      "source": {
+        "file": "test/app/data/link_test.dart",
+        "line": 138,
+        "basis": "existing-test-input; full result from lib/app/data/link.dart"
+      },
+      "input": {
+        "url": "/user"
+      },
+      "expected": {
+        "type": "user",
+        "id": null,
+        "query": null
+      }
+    },
+    {
+      "id": "link-031",
+      "source": {
+        "file": "test/app/data/link_test.dart",
+        "line": 142,
+        "basis": "existing-test-input; full result from lib/app/data/link.dart"
+      },
+      "input": {
+        "url": "/wiki_pages/show_or_new?title=cat"
+      },
+      "expected": {
+        "type": "wiki",
+        "id": "cat",
+        "query": {
+          "title": "cat"
+        }
+      }
+    },
+    {
+      "id": "link-032",
+      "source": {
+        "file": "test/app/data/link_test.dart",
+        "line": 148,
+        "basis": "existing-test-input; full result from lib/app/data/link.dart"
+      },
+      "input": {
+        "url": "/wiki_pages/search?title=cat"
+      },
+      "expected": {
+        "type": "wiki",
+        "id": null,
+        "query": {
+          "title": "cat"
+        }
+      }
+    },
+    {
+      "id": "link-033",
+      "source": {
+        "file": "test/app/data/link_test.dart",
+        "line": 152,
+        "basis": "existing-test-input; full result from lib/app/data/link.dart"
+      },
+      "input": {
+        "url": "/posts/123/"
+      },
+      "expected": {
+        "type": "post",
+        "id": 123,
+        "query": null
+      }
+    }
+  ]
+}

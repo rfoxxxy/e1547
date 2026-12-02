@@ -1,0 +1,11 @@
+.gradle/
+.kotlin/
+**/build/
+.tools/
+local.properties
+**/DerivedData*/
+**/xcuserdata/
+.xcodebuildmcp/
+artifacts/
+*.xcresult
+__pycache__/

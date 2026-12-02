@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "referenceCommit": "c382cace81a5d41f10e5c51e2f1ad6590c9cb3b4",
+  "counts": {
+    "blacklist": 87,
+    "links": 33,
+    "postEdit": 14,
+    "postEditExistingTestInputs": 3,
+    "postEditSourceDerivedVectors": 11,
+    "dtext": 162,
+    "dtextSkipped": 0,
+    "serverFiles": 11,
+    "serverRecords": 33
+  },
+  "sourceSha256": {
+    "test/post/data/denylist_test.dart": "430d17010825b08465eb0b1880f3b0f79c91bdea65f7f0d5219c227f058f92c1",
+    "test/app/data/link_test.dart": "bc847dd86ffe34c7d2c7e511859d626c2ce2b76476bca75c5086c7d84ca858e6",
+    "test/post/data/editing_test.dart": "a032aa8b39ece8521f3e39b8a07d89947bca443012084068e13250193954c306",
+    "test/_support/posts.dart": "263f3799623de87325d54a0e55f2ac9c9b3d9ffca00106b764360384db5b4165",
+    "lib/post/data/actions.dart": "d5c9303339b021ec95cc5bc7e289da20bc00ebbfc6d78aab985369766454cf7e",
+    "lib/post/data/filter.dart": "ff73c56b4b74a1de83c47eddf147383d7476c71b050770083c21643911ed97ca",
+    "lib/post/data/editing.dart": "8fb31a1f84b3078736abe1d2951dface086071abf408b7b9f92c50bf6da29efb",
+    "lib/app/data/link.dart": "670205307bab559953fb323ba4324ce09b01ba37b64aed98d0839a4b1643cc73",
+    "test/markup/conformance/_support/canonical.dart": "f07fde9a8171c53a0bbef22d8d7e291842a10578820a29aac842a2d3c9631497",
+    "test/markup/conformance/_support/fixtures.dart": "d9e1ea0d6748c3a2f05c9050d9883fee57949362627a1a0068d1db24dd5aecdf"
+  },
+  "copiedFiles": {
+    "dtext/blocks.json": {
+      "source": "test/markup/conformance/fixtures/blocks.json",
+      "sha256": "241f108941ec66bbe2b480f29164bb2c356beef4c26b8aa96e8d7bb27d7659b0",
+      "count": 44
+    },
+    "dtext/divergences.json": {
+      "source": "test/markup/conformance/fixtures/divergences.json",
+      "sha256": "025152c2edac44ff7c2cba6ae17366768fe41f6bf067d62279c5bc3c69fa6fe7",
+      "count": 6
+    },
+    "dtext/edge.json": {
+      "source": "test/markup/conformance/fixtures/edge.json",
+      "sha256": "2453abc9bb5a304e8579550c85979f09714d7745b44bc7164300a0d6f1dc0aa7",
+      "count": 25
+    },
+    "dtext/inline.json": {
+      "source": "test/markup/conformance/fixtures/inline.json",
+      "sha256": "40070e623fcd50ce93847ef0381d2db1fe26c19a1b574cadbd0e8f49b140a3cd",
+      "count": 28
+    },
+    "dtext/links.json": {
+      "source": "test/markup/conformance/fixtures/links.json",
+      "sha256": "44f68eea953c0eb647e4b0a3c3623dabb83756f6e280fe54e338819bb064f61b",
+      "count": 43
+    },
+    "dtext/paragraph.json": {
+      "source": "test/markup/conformance/fixtures/paragraph.json",
+      "sha256": "fdc80119bce125fb72d6e94f276457cf09f13830ab3228015cd69b06873c3c00",
+      "count": 16
+    },
+    "server/comments.json": {
+      "source": "test/_fixtures/comments.json",
+      "sha256": "d425de612b05599fe4f1ef9bbce70eb72356a2c035f6e0cbb063f3bbdcb999cb",
+      "count": 3
+    },
+    "server/flags.json": {
+      "source": "test/_fixtures/flags.json",
+      "sha256": "89ce6477d3e932246604ac18d3415630f11e63981ec68606e2692055870a57ae",
+      "count": 3
+    },
+    "server/pools.json": {
+      "source": "test/_fixtures/pools.json",
+      "sha256": "b092bca19c59564c6e2f22b9f82cc4e39705b94d69ec329fceeee55583ea5e80",
+      "count": 3
+    },
+    "server/posts.json": {
+      "source": "test/_fixtures/posts.json",
+      "sha256": "19f0916b1e7bbd32ff771650cb0f3089c4ee890f3d895af1a55f9bbc4e14bd1e",
+      "count": 3
+    },
+    "server/replies.json": {
+      "source": "test/_fixtures/replies.json",
+      "sha256": "d21276350250954801292d890d6c745bee4c692ccb5621dcc00db8cf570f5bbe",
+      "count": 3
+    },
+    "server/tag_aliases.json": {
+      "source": "test/_fixtures/tag_aliases.json",
+      "sha256": "e47865157f9132f52b4a7a4c148c75e310155f175072ac8e94616d583ded8f63",
+      "count": 3
+    },
+    "server/tags.json": {
+      "source": "test/_fixtures/tags.json",
+      "sha256": "1c396ac10d2c4ea3896913b4ea92fff0fabe0a25eaf3d1fa7cd3880f64df8c09",
+      "count": 5
+    },
+    "server/topics.json": {
+      "source": "test/_fixtures/topics.json",
+      "sha256": "c1edda2dbdbe020254434fd998d9c59ba1cb5f0b627f36266efc0956ca918f0b",
+      "count": 3
+    },
+    "server/user.json": {
+      "source": "test/_fixtures/user.json",
+      "sha256": "24cf62eb26d7e84e6c86100eca1ebd70fdbfd40bd04fd3127339ee9925389ac1",
+      "count": 1
+    },
+    "server/users.json": {
+      "source": "test/_fixtures/users.json",
+      "sha256": "50f87cfb7edd21271931aa79670a213dad36442efdfb14ffa2bef98af7b062ee",
+      "count": 3
+    },
+    "server/wiki_pages.json": {
+      "source": "test/_fixtures/wiki_pages.json",
+      "sha256": "a6ec61a22dfbd79e8258e9b237146865717fbf49e7810332074e17a975f63a6c",
+      "count": 3
+    }
+  }
+}

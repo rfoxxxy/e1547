@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_title">Privacy and app lock</string>
+    <string name="privacy_locked">App locked</string>
+    <string name="privacy_pin">PIN</string>
+    <string name="privacy_new_pin">New PIN</string>
+    <string name="privacy_confirm_pin">Confirm PIN</string>
+    <string name="privacy_unlock">Unlock</string>
+    <string name="privacy_set_pin">Set PIN</string>
+    <string name="privacy_change_pin">Change PIN</string>
+    <string name="privacy_remove_pin">Remove PIN</string>
+    <string name="privacy_edit">Edit</string>
+    <string name="privacy_remove">Remove</string>
+    <string name="privacy_device_authentication">Device authentication</string>
+    <string name="privacy_use_device_authentication">Use device authentication</string>
+    <string name="privacy_authentication_reason">Authenticate to unlock e1547</string>
+    <string name="privacy_lock_help">Lock at startup and after the app has been in the background for an hour. Your current screen stays in place.</string>
+    <string name="privacy_secure_display">Secure display</string>
+    <string name="privacy_secure_display_help">Protect screenshots and recent-app previews.</string>
+    <string name="privacy_incognito_keyboard">Incognito keyboard</string>
+    <string name="privacy_incognito_keyboard_help">Ask the keyboard not to retain typed text.</string>
+    <string name="privacy_pin_empty">Enter a PIN.</string>
+    <string name="privacy_pin_mismatch">The PINs do not match.</string>
+    <string name="privacy_pin_incorrect">Incorrect PIN.</string>
+    <string name="privacy_authentication_failed">Device authentication failed. Try again.</string>
+    <string name="privacy_authentication_cancelled">Authentication cancelled.</string>
+    <string name="privacy_authentication_unavailable">Device authentication is unavailable. Check your device security settings.</string>
+    <string name="privacy_storage_failed">Lock settings could not be loaded or saved. Retry before continuing.</string>
+    <string name="privacy_preferences_failed">The privacy preference could not be saved.</string>
+    <string name="privacy_open_security_settings">Open device security settings</string>
+    <string name="privacy_settings_unavailable">Device security settings could not be opened.</string>
+    <string name="privacy_android32_screenshots">On this Android version, enable Secure display to protect recent-app previews.</string>
+</resources>

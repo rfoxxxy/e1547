@@ -1,0 +1,2966 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "id": "blacklist-001",
+      "label": "a single tag denies a post with it",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 16,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {
+            "general": [
+              "cat",
+              "sitting"
+            ]
+          },
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "cat"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-002",
+      "label": "a single tag denies a post with it",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 17,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {
+            "general": [
+              "cat",
+              "sitting"
+            ]
+          },
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "dog"
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "blacklist-003",
+      "label": "tags on one line are required together",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 26,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {
+            "general": [
+              "cat",
+              "sitting"
+            ]
+          },
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "cat sitting"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-004",
+      "label": "tags on one line are required together",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 27,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {
+            "general": [
+              "cat",
+              "sitting"
+            ]
+          },
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "cat standing"
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "blacklist-005",
+      "label": "a leading dash inverts a tag",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 36,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {
+            "general": [
+              "cat"
+            ]
+          },
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "cat -dog"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-006",
+      "label": "a leading dash inverts a tag",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 37,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {
+            "general": [
+              "cat"
+            ]
+          },
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "cat -sitting"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-007",
+      "label": "a leading dash inverts a tag",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 38,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {
+            "general": [
+              "cat"
+            ]
+          },
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "-cat"
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "blacklist-008",
+      "label": "a leading tilde makes tags alternatives",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 47,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {
+            "general": [
+              "cat"
+            ]
+          },
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "~cat ~dog"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-009",
+      "label": "a leading tilde makes tags alternatives",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 48,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {
+            "general": [
+              "cat"
+            ]
+          },
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "~bird ~dog"
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "blacklist-010",
+      "label": "optional tags apply on top of required ones",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 57,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {
+            "general": [
+              "cat",
+              "sitting"
+            ]
+          },
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "sitting ~cat ~dog"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-011",
+      "label": "optional tags apply on top of required ones",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 58,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {
+            "general": [
+              "cat",
+              "sitting"
+            ]
+          },
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "sitting ~bird ~dog"
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "blacklist-012",
+      "label": "optional tags apply on top of required ones",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 59,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {
+            "general": [
+              "cat",
+              "sitting"
+            ]
+          },
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "standing ~cat ~dog"
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "blacklist-013",
+      "label": "blank lines are ignored",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 68,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {
+            "general": [
+              "cat"
+            ]
+          },
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "",
+          "   ",
+          "cat"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-014",
+      "label": "blank lines are ignored",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 69,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {
+            "general": [
+              "cat"
+            ]
+          },
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "",
+          "   "
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "blacklist-015",
+      "label": "surrounding whitespace does not matter",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 78,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {
+            "general": [
+              "cat"
+            ]
+          },
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "  cat  "
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-016",
+      "label": "a line starting with a hash is a comment",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 87,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {
+            "general": [
+              "cat"
+            ]
+          },
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "#cat"
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "blacklist-017",
+      "label": "a line starting with a hash is a comment",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 88,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {
+            "general": [
+              "cat"
+            ]
+          },
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "# cat"
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "blacklist-018",
+      "label": "a hash ends a line early",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 97,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {
+            "general": [
+              "cat"
+            ]
+          },
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "cat # a comment"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-019",
+      "label": "a hash ends a line early",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 98,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {
+            "general": [
+              "cat"
+            ]
+          },
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "dog # cat"
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "blacklist-020",
+      "label": "reports every line that matches",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 109,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "getDeniers",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {
+            "general": [
+              "cat",
+              "sitting"
+            ]
+          },
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "cat",
+          "dog",
+          "sitting"
+        ]
+      },
+      "expected": [
+        "cat",
+        "sitting"
+      ]
+    },
+    {
+      "id": "blacklist-021",
+      "label": "reports nothing when no line matches",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 118,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "getDeniers",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {
+            "general": [
+              "cat"
+            ]
+          },
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "dog",
+          "bird"
+        ]
+      },
+      "expected": []
+    },
+    {
+      "id": "blacklist-022",
+      "label": "reports the line without its comment",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 127,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "getDeniers",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {
+            "general": [
+              "cat"
+            ]
+          },
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "cat # a comment"
+        ]
+      },
+      "expected": [
+        "cat"
+      ]
+    },
+    {
+      "id": "blacklist-023",
+      "label": "id matches the post id",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 134,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 42,
+          "tags": {},
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "id:42"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-024",
+      "label": "id matches the post id",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 135,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 42,
+          "tags": {},
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "id:43"
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "blacklist-025",
+      "label": "rating takes a letter or a name",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 140,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "e",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "rating:e"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-026",
+      "label": "rating takes a letter or a name",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 141,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "e",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "rating:explicit"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-027",
+      "label": "rating takes a letter or a name",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 142,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "e",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "rating:s"
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "blacklist-028",
+      "label": "rating takes a letter or a name",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 143,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "e",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "rating:safe"
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "blacklist-029",
+      "label": "type matches the file extension",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 148,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "webm",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "type:webm"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-030",
+      "label": "type matches the file extension",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 149,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "webm",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "type:png"
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "blacklist-031",
+      "label": "fav matches a favorited post",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 153,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": true,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "fav:anything"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-032",
+      "label": "fav matches a favorited post",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 154,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "fav:anything"
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "blacklist-033",
+      "label": "pool matches a pool the post belongs to",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 159,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": [
+            7,
+            9
+          ],
+          "isDeleted": false
+        },
+        "rules": [
+          "pool:7"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-034",
+      "label": "pool matches a pool the post belongs to",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 160,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": [
+            7,
+            9
+          ],
+          "isDeleted": false
+        },
+        "rules": [
+          "pool:8"
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "blacklist-035",
+      "label": "tagcount counts tags across categories",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 170,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {
+            "general": [
+              "cat",
+              "sitting"
+            ],
+            "artist": [
+              "someone"
+            ]
+          },
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "tagcount:3"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-036",
+      "label": "tagcount counts tags across categories",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 171,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {
+            "general": [
+              "cat",
+              "sitting"
+            ],
+            "artist": [
+              "someone"
+            ]
+          },
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "tagcount:2"
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "blacklist-037",
+      "label": "userid matches the uploader id",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 176,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 5,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "userid:5"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-038",
+      "label": "userid matches the uploader id",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 177,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 5,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "userid:>4"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-039",
+      "label": "userid matches the uploader id",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 178,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 5,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "userid:6"
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "blacklist-040",
+      "label": "an unknown metatag falls back to a plain tag",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 187,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {
+            "general": [
+              "artist:unknown"
+            ]
+          },
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "artist:unknown"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-041",
+      "label": "an unknown metatag falls back to a plain tag",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 188,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {
+            "general": [
+              "artist:unknown"
+            ]
+          },
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "artist:known"
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "blacklist-042",
+      "label": "a bare number requires equality",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 194,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 10,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "score:10"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-043",
+      "label": "a bare number requires equality",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 195,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 11,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "score:10"
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "blacklist-044",
+      "label": "greater and lesser than",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 199,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 11,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "score:>10"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-045",
+      "label": "greater and lesser than",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 200,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 10,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "score:>10"
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "blacklist-046",
+      "label": "greater and lesser than",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 201,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 9,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "score:<10"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-047",
+      "label": "greater and lesser than",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 202,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 10,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "score:<10"
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "blacklist-048",
+      "label": "greater and lesser than or equal",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 206,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 10,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "score:>=10"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-049",
+      "label": "greater and lesser than or equal",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 207,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 9,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "score:>=10"
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "blacklist-050",
+      "label": "greater and lesser than or equal",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 208,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 10,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "score:<=10"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-051",
+      "label": "greater and lesser than or equal",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 209,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 11,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "score:<=10"
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "blacklist-052",
+      "label": "a range covers the values between its bounds",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 213,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 15,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "score:10..20"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-053",
+      "label": "a range covers the values between its bounds",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 214,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 25,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "score:10..20"
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "blacklist-054",
+      "label": "comparisons apply to every numeric metatag",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 218,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 0,
+          "favCount": 5,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "favcount:>3"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-055",
+      "label": "comparisons apply to every numeric metatag",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 219,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 800,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "width:>=800"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-056",
+      "label": "comparisons apply to every numeric metatag",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 220,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 600,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "height:<700"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-057",
+      "label": "comparisons apply to every numeric metatag",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 221,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 2048,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "filesize:>1024"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-058",
+      "label": "a range includes its bounds",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 225,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 10,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "score:10..20"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-059",
+      "label": "a range includes its bounds",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 226,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 20,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "score:10..20"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-060",
+      "label": "a comparison written backwards means the same",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 230,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 10,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "score:=<10"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-061",
+      "label": "a comparison written backwards means the same",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 231,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 10,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "score:=>10"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-062",
+      "label": "a range can be left open on either side",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 235,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 10,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "score:..20"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-063",
+      "label": "a range can be left open on either side",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 236,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 30,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "score:..20"
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "blacklist-064",
+      "label": "a range can be left open on either side",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 237,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 30,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "score:20.."
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-065",
+      "label": "a range can be left open on either side",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 238,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 10,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "score:20.."
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "blacklist-066",
+      "label": "a comparison accepts negative numbers",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 242,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": -5,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "score:<0"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-067",
+      "label": "a comparison accepts negative numbers",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 243,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": -5,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "score:>-10"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-068",
+      "label": "a comparison accepts negative numbers",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 244,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": -20,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "score:>-10"
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "blacklist-069",
+      "label": "filesize accepts a unit",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 249,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 5242880,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "filesize:>1mb"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-070",
+      "label": "filesize accepts a unit",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 250,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 5242880,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "filesize:>10mb"
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "blacklist-071",
+      "label": "filesize accepts a unit",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 251,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 5242880,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "filesize:>500kb"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-072",
+      "label": "a line is read without regard to case",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 263,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {
+            "general": [
+              "cat"
+            ]
+          },
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "e",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "Rating:e"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-073",
+      "label": "a line is read without regard to case",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 264,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {
+            "general": [
+              "cat"
+            ]
+          },
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "e",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "rating:E"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-074",
+      "label": "a line is read without regard to case",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 265,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {
+            "general": [
+              "cat"
+            ]
+          },
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "e",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "CAT"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-075",
+      "label": "an asterisk stands for any part of a tag",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 274,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {
+            "general": [
+              "cat_ears"
+            ]
+          },
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "cat*"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-076",
+      "label": "an asterisk stands for any part of a tag",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 275,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {
+            "general": [
+              "cat_ears"
+            ]
+          },
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "*ears"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-077",
+      "label": "an asterisk stands for any part of a tag",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 276,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {
+            "general": [
+              "cat_ears"
+            ]
+          },
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "dog*"
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "blacklist-078",
+      "label": "status matches the state of the post",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 280,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": true
+        },
+        "rules": [
+          "status:deleted"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-079",
+      "label": "status matches the state of the post",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 281,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "status:deleted"
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "blacklist-080",
+      "label": "prefixes may be combined in any order",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 290,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {
+            "general": [
+              "cat"
+            ]
+          },
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "-~cat"
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "blacklist-081",
+      "label": "prefixes may be combined in any order",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 291,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {
+            "general": [
+              "cat"
+            ]
+          },
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "~-cat"
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "blacklist-082",
+      "label": "prefixes may be combined in any order",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 292,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {
+            "general": [
+              "cat"
+            ]
+          },
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "-~dog"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-083",
+      "label": "user matches the uploader name, or an id behind a bang",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 297,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 5,
+          "uploaderName": "albert",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "user:albert"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-084",
+      "label": "user matches the uploader name, or an id behind a bang",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 298,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 5,
+          "uploaderName": "albert",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "username:albert"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-085",
+      "label": "user matches the uploader name, or an id behind a bang",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 299,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 5,
+          "uploaderName": "albert",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "user:!5"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "blacklist-086",
+      "label": "user matches the uploader name, or an id behind a bang",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 300,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {},
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 5,
+          "uploaderName": "albert",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "user:someone"
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "blacklist-087",
+      "label": "a hash only starts a comment after a space",
+      "source": {
+        "file": "test/post/data/denylist_test.dart",
+        "line": 309,
+        "basis": "existing-test-assertion"
+      },
+      "operation": "isDeniedBy",
+      "input": {
+        "post": {
+          "id": 1,
+          "tags": {
+            "general": [
+              "cat"
+            ]
+          },
+          "score": 0,
+          "favCount": 0,
+          "isFavorited": false,
+          "rating": "s",
+          "ext": "jpg",
+          "width": 100,
+          "height": 100,
+          "size": 1000,
+          "uploaderId": 1,
+          "uploaderName": "uploader",
+          "pools": null,
+          "isDeleted": false
+        },
+        "rules": [
+          "cat#dog"
+        ]
+      },
+      "expected": false
+    }
+  ]
+}

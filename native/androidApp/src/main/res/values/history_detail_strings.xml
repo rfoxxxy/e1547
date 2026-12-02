@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="history_filter_link">Link contains</string>
+    <string name="history_filter_title">Title contains</string>
+    <string name="history_filter_description">Description contains</string>
+    <string name="history_description">Description</string>
+    <string name="history_description_unavailable">This history entry is no longer available.</string>
+    <string name="history_description_empty">No description</string>
+</resources>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="follow_channel">Subscription updates</string>
+    <plurals name="follow_new_posts"><item quantity="one">%d new post</item><item quantity="other">%d new posts</item></plurals>
+    <plurals name="follow_updated_subscriptions"><item quantity="one">%d updated subscription</item><item quantity="other">%d updated subscriptions</item></plurals>
+    <string name="follow_unseen">Unseen first</string>
+    <string name="follow_add">Add subscription</string>
+    <string name="follow_edit">Edit subscription</string>
+    <string name="follow_actions">Subscription actions</string>
+    <string name="follow_select_all">Select all shown</string>
+    <string name="follow_selected">%d selected</string>
+    <string name="follow_selected_actions">Selected subscription actions</string>
+    <string name="follow_edit_lists">Edit lists</string>
+    <string name="follow_mark_all_read">Mark all read</string>
+    <string name="follow_mark_read">Mark read</string>
+    <string name="follow_force_sync">Refresh all</string>
+    <string name="follow_expression">Tags or search expression</string>
+    <string name="follow_title">Title</string>
+    <string name="follow_mode">Update behavior</string>
+    <string name="follow_notify">Notify</string>
+    <string name="follow_subscribe">Subscribe</string>
+    <string name="follow_lines_hint">One tag or complete search expression per line. Each expression belongs to one list.</string>
+    <string name="history_search">Search history</string>
+    <string name="history_filters">History filters</string>
+    <string name="history_actions">History actions</string>
+    <string name="history_select_all">Select all shown</string>
+    <string name="history_clear">Clear history</string>
+    <string name="history_clear_message">Remove all saved history for this account?</string>
+    <string name="history_category">Category</string>
+    <string name="history_type">Type</string>
+    <string name="history_items">Items</string>
+    <string name="history_searches">Searches</string>
+    <string name="history_date">Choose date</string>
+    <string name="history_all_dates">All dates</string>
+    <string name="history_delete_selected">Remove %d selected</string>
+    <string name="history_empty">No history matches.</string>
+    <string name="history_record">Record history</string>
+    <string name="history_trim">Keep up to 5,000 entries from the last 90 days</string>
+    <string name="follow_unknown_artist">Unknown artist</string>
+    <string name="history_all_posts">All posts</string>
+    <string name="history_trim_confirm">Entries older than 90 days and entries beyond the newest 5,000 will be removed automatically.</string>
+</resources>

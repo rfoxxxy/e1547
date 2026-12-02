@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">e1547</string>
+    <string name="probe_title">Local media</string>
+    <string name="probe_description">A native preview with bundled image and video samples.</string>
+    <string name="probe_jpeg">JPEG</string>
+    <string name="probe_png">PNG</string>
+    <string name="probe_gif">Animated GIF</string>
+    <string name="probe_webp">WebP</string>
+    <string name="probe_large_jpeg">Large JPEG</string>
+    <string name="probe_mp4">MP4 · H.264</string>
+    <string name="probe_webm">WebM · VP9</string>
+    <string name="probe_open">Open %1$s sample</string>
+    <string name="probe_close">Close</string>
+    <string name="probe_zoom_hint">Pinch or double-tap to zoom</string>
+    <string name="probe_image_loading">Loading image…</string>
+    <string name="probe_image_ready">Image loaded</string>
+    <string name="probe_image_failed">This image could not be opened.</string>
+    <string name="probe_video_loading">Preparing video…</string>
+    <string name="probe_video_ready">Video ready</string>
+    <string name="probe_video_playing">Playing</string>
+    <string name="probe_video_rendered">Video frame rendered</string>
+    <string name="probe_video_finished">Playback finished</string>
+    <string name="probe_video_failed">This video could not be played on this device.</string>
+</resources>

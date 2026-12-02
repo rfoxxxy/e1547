@@ -1,0 +1,30 @@
+{
+  "large.jpg": {
+    "bytes": 485842,
+    "sha256": "c6c5310220511bad54b5dabbbbdf19362808584be816331e532a11d75550f9e0"
+  },
+  "sample.gif": {
+    "bytes": 29708,
+    "sha256": "2a7cf89e363b457260abfd6397a25a168284986e0053dc1cfec05b9b6ecd13a9"
+  },
+  "sample.jpg": {
+    "bytes": 9454,
+    "sha256": "f9445e2d6af11fb0d0cdb8ac54b6d2745f8abfeefec9a3e17c117d79eea976c0"
+  },
+  "sample.mp4": {
+    "bytes": 74817,
+    "sha256": "5f155d654f39776198fc9008cef1c1bbd169776f36317866e15fcdbfc0a6dd3f"
+  },
+  "sample.png": {
+    "bytes": 9086,
+    "sha256": "ad2a76388ce39e32bdde9601c625b2ec428bc423082e2636cd8f94134a2d5bec"
+  },
+  "sample.webm": {
+    "bytes": 35134,
+    "sha256": "d130dd3c84a5c0a61d505ecbbf958dfe0422ced05c7d673b42dcabec8ae3ceb4"
+  },
+  "sample.webp": {
+    "bytes": 4382,
+    "sha256": "5eb0da0f6a22c43ad793c23772274062c8202d80c933b66c23625b47ed25a59b"
+  }
+}

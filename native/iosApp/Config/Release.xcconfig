@@ -1,0 +1,4 @@
+#include "Shared.xcconfig"
+KOTLIN_FRAMEWORK_CONFIGURATION = release
+// Synthetic media belongs to Debug probes and UI fixtures only.
+EXCLUDED_SOURCE_FILE_NAMES = $(inherited) media

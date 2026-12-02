@@ -1,0 +1,657 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "id": "post-edit-001",
+      "label": "keeps the category of tags it did not touch",
+      "source": {
+        "file": "test/post/data/editing_test.dart",
+        "line": 16,
+        "basis": "existing-test-input; complete editable projection from source"
+      },
+      "operation": "applyTo",
+      "input": {
+        "post": {
+          "tags": {
+            "general": [
+              "solo"
+            ],
+            "artist": [
+              "tester"
+            ]
+          },
+          "rating": "s",
+          "description": "old",
+          "sources": [
+            "https://a"
+          ],
+          "parentId": null
+        },
+        "edit": {
+          "tags": [
+            "solo"
+          ],
+          "rating": "s",
+          "description": "old",
+          "sources": [
+            "https://a"
+          ],
+          "parentId": null,
+          "editReason": null
+        }
+      },
+      "expected": {
+        "tags": {
+          "general": [
+            "solo"
+          ],
+          "artist": []
+        },
+        "rating": "s",
+        "description": "old",
+        "sources": [
+          "https://a"
+        ],
+        "parentId": null
+      }
+    },
+    {
+      "id": "post-edit-002",
+      "label": "files added tags under general",
+      "source": {
+        "file": "test/post/data/editing_test.dart",
+        "line": 25,
+        "basis": "existing-test-input; complete editable projection from source"
+      },
+      "operation": "applyTo",
+      "input": {
+        "post": {
+          "tags": {
+            "general": [
+              "solo"
+            ],
+            "artist": [
+              "tester"
+            ]
+          },
+          "rating": "s",
+          "description": "old",
+          "sources": [
+            "https://a"
+          ],
+          "parentId": null
+        },
+        "edit": {
+          "tags": [
+            "solo",
+            "tester",
+            "canine"
+          ],
+          "rating": "s",
+          "description": "old",
+          "sources": [
+            "https://a"
+          ],
+          "parentId": null,
+          "editReason": null
+        }
+      },
+      "expected": {
+        "tags": {
+          "general": [
+            "solo",
+            "canine"
+          ],
+          "artist": [
+            "tester"
+          ]
+        },
+        "rating": "s",
+        "description": "old",
+        "sources": [
+          "https://a"
+        ],
+        "parentId": null
+      }
+    },
+    {
+      "id": "post-edit-003",
+      "label": "applies the edited fields",
+      "source": {
+        "file": "test/post/data/editing_test.dart",
+        "line": 33,
+        "basis": "existing-test-input; complete editable projection from source"
+      },
+      "operation": "applyTo",
+      "input": {
+        "post": {
+          "tags": {
+            "general": [
+              "solo"
+            ],
+            "artist": [
+              "tester"
+            ]
+          },
+          "rating": "s",
+          "description": "old",
+          "sources": [
+            "https://a"
+          ],
+          "parentId": null
+        },
+        "edit": {
+          "tags": [
+            "solo",
+            "tester"
+          ],
+          "rating": "e",
+          "description": "new",
+          "sources": [
+            "https://b"
+          ],
+          "parentId": 7,
+          "editReason": null
+        }
+      },
+      "expected": {
+        "tags": {
+          "general": [
+            "solo"
+          ],
+          "artist": [
+            "tester"
+          ]
+        },
+        "rating": "e",
+        "description": "new",
+        "sources": [
+          "https://b"
+        ],
+        "parentId": 7
+      }
+    },
+    {
+      "id": "post-edit-004",
+      "label": "unchanged edit makes no request",
+      "source": {
+        "file": "lib/post/data/editing.dart",
+        "line": 102,
+        "basis": "source-derived-vector"
+      },
+      "operation": "toForm",
+      "input": {
+        "post": {
+          "tags": {
+            "general": [
+              "solo"
+            ],
+            "artist": [
+              "tester"
+            ]
+          },
+          "rating": "s",
+          "description": "old",
+          "sources": [
+            "https://a"
+          ],
+          "parentId": null
+        },
+        "edit": {
+          "tags": [
+            "solo",
+            "tester"
+          ],
+          "rating": "s",
+          "description": "old",
+          "sources": [
+            "https://a"
+          ],
+          "parentId": null,
+          "editReason": null
+        }
+      },
+      "expected": null
+    },
+    {
+      "id": "post-edit-005",
+      "label": "reason alone makes no request",
+      "source": {
+        "file": "lib/post/data/editing.dart",
+        "line": 96,
+        "basis": "source-derived-vector"
+      },
+      "operation": "toForm",
+      "input": {
+        "post": {
+          "tags": {
+            "general": [
+              "solo"
+            ],
+            "artist": [
+              "tester"
+            ]
+          },
+          "rating": "s",
+          "description": "old",
+          "sources": [
+            "https://a"
+          ],
+          "parentId": null
+        },
+        "edit": {
+          "tags": [
+            "solo",
+            "tester"
+          ],
+          "rating": "s",
+          "description": "old",
+          "sources": [
+            "https://a"
+          ],
+          "parentId": null,
+          "editReason": " reason "
+        }
+      },
+      "expected": null
+    },
+    {
+      "id": "post-edit-006",
+      "label": "tag removals precede additions",
+      "source": {
+        "file": "lib/post/data/editing.dart",
+        "line": 52,
+        "basis": "source-derived-vector"
+      },
+      "operation": "toForm",
+      "input": {
+        "post": {
+          "tags": {
+            "general": [
+              "solo"
+            ],
+            "artist": [
+              "tester"
+            ]
+          },
+          "rating": "s",
+          "description": "old",
+          "sources": [
+            "https://a"
+          ],
+          "parentId": null
+        },
+        "edit": {
+          "tags": [
+            "solo",
+            "canine"
+          ],
+          "rating": "s",
+          "description": "old",
+          "sources": [
+            "https://a"
+          ],
+          "parentId": null,
+          "editReason": null
+        }
+      },
+      "expected": {
+        "post[tag_string_diff]": "-tester canine"
+      }
+    },
+    {
+      "id": "post-edit-007",
+      "label": "source removals precede newline separated additions",
+      "source": {
+        "file": "lib/post/data/editing.dart",
+        "line": 69,
+        "basis": "source-derived-vector"
+      },
+      "operation": "toForm",
+      "input": {
+        "post": {
+          "tags": {
+            "general": [
+              "solo"
+            ],
+            "artist": [
+              "tester"
+            ]
+          },
+          "rating": "s",
+          "description": "old",
+          "sources": [
+            "https://a"
+          ],
+          "parentId": null
+        },
+        "edit": {
+          "tags": [
+            "solo",
+            "tester"
+          ],
+          "rating": "s",
+          "description": "old",
+          "sources": [
+            "https://b",
+            "https://c"
+          ],
+          "parentId": null,
+          "editReason": null
+        }
+      },
+      "expected": {
+        "post[source_diff]": "-https://a\nhttps://b\nhttps://c"
+      }
+    },
+    {
+      "id": "post-edit-008",
+      "label": "parent can be cleared with a null value",
+      "source": {
+        "file": "lib/post/data/editing.dart",
+        "line": 84,
+        "basis": "source-derived-vector"
+      },
+      "operation": "toForm",
+      "input": {
+        "post": {
+          "tags": {
+            "general": [
+              "solo"
+            ],
+            "artist": [
+              "tester"
+            ]
+          },
+          "rating": "s",
+          "description": "old",
+          "sources": [
+            "https://a"
+          ],
+          "parentId": 7
+        },
+        "edit": {
+          "tags": [
+            "solo",
+            "tester"
+          ],
+          "rating": "s",
+          "description": "old",
+          "sources": [
+            "https://a"
+          ],
+          "parentId": null,
+          "editReason": null
+        }
+      },
+      "expected": {
+        "post[parent_id]": null
+      }
+    },
+    {
+      "id": "post-edit-009",
+      "label": "parent ID is a string in the form",
+      "source": {
+        "file": "lib/post/data/editing.dart",
+        "line": 84,
+        "basis": "source-derived-vector"
+      },
+      "operation": "toForm",
+      "input": {
+        "post": {
+          "tags": {
+            "general": [
+              "solo"
+            ],
+            "artist": [
+              "tester"
+            ]
+          },
+          "rating": "s",
+          "description": "old",
+          "sources": [
+            "https://a"
+          ],
+          "parentId": null
+        },
+        "edit": {
+          "tags": [
+            "solo",
+            "tester"
+          ],
+          "rating": "s",
+          "description": "old",
+          "sources": [
+            "https://a"
+          ],
+          "parentId": 7,
+          "editReason": null
+        }
+      },
+      "expected": {
+        "post[parent_id]": "7"
+      }
+    },
+    {
+      "id": "post-edit-010",
+      "label": "description can be cleared",
+      "source": {
+        "file": "lib/post/data/editing.dart",
+        "line": 88,
+        "basis": "source-derived-vector"
+      },
+      "operation": "toForm",
+      "input": {
+        "post": {
+          "tags": {
+            "general": [
+              "solo"
+            ],
+            "artist": [
+              "tester"
+            ]
+          },
+          "rating": "s",
+          "description": "old",
+          "sources": [
+            "https://a"
+          ],
+          "parentId": null
+        },
+        "edit": {
+          "tags": [
+            "solo",
+            "tester"
+          ],
+          "rating": "s",
+          "description": "",
+          "sources": [
+            "https://a"
+          ],
+          "parentId": null,
+          "editReason": null
+        }
+      },
+      "expected": {
+        "post[description]": ""
+      }
+    },
+    {
+      "id": "post-edit-011",
+      "label": "rating is its wire letter",
+      "source": {
+        "file": "lib/post/data/editing.dart",
+        "line": 92,
+        "basis": "source-derived-vector"
+      },
+      "operation": "toForm",
+      "input": {
+        "post": {
+          "tags": {
+            "general": [
+              "solo"
+            ],
+            "artist": [
+              "tester"
+            ]
+          },
+          "rating": "s",
+          "description": "old",
+          "sources": [
+            "https://a"
+          ],
+          "parentId": null
+        },
+        "edit": {
+          "tags": [
+            "solo",
+            "tester"
+          ],
+          "rating": "e",
+          "description": "old",
+          "sources": [
+            "https://a"
+          ],
+          "parentId": null,
+          "editReason": null
+        }
+      },
+      "expected": {
+        "post[rating]": "e"
+      }
+    },
+    {
+      "id": "post-edit-012",
+      "label": "reason is trimmed when another field changes",
+      "source": {
+        "file": "lib/post/data/editing.dart",
+        "line": 96,
+        "basis": "source-derived-vector"
+      },
+      "operation": "toForm",
+      "input": {
+        "post": {
+          "tags": {
+            "general": [
+              "solo"
+            ],
+            "artist": [
+              "tester"
+            ]
+          },
+          "rating": "s",
+          "description": "old",
+          "sources": [
+            "https://a"
+          ],
+          "parentId": null
+        },
+        "edit": {
+          "tags": [
+            "solo",
+            "tester"
+          ],
+          "rating": "s",
+          "description": "new",
+          "sources": [
+            "https://a"
+          ],
+          "parentId": null,
+          "editReason": " reason "
+        }
+      },
+      "expected": {
+        "post[description]": "new",
+        "post[edit_reason]": "reason"
+      }
+    },
+    {
+      "id": "post-edit-013",
+      "label": "blank reason is omitted",
+      "source": {
+        "file": "lib/post/data/editing.dart",
+        "line": 96,
+        "basis": "source-derived-vector"
+      },
+      "operation": "toForm",
+      "input": {
+        "post": {
+          "tags": {
+            "general": [
+              "solo"
+            ],
+            "artist": [
+              "tester"
+            ]
+          },
+          "rating": "s",
+          "description": "old",
+          "sources": [
+            "https://a"
+          ],
+          "parentId": null
+        },
+        "edit": {
+          "tags": [
+            "solo",
+            "tester"
+          ],
+          "rating": "s",
+          "description": "new",
+          "sources": [
+            "https://a"
+          ],
+          "parentId": null,
+          "editReason": "   "
+        }
+      },
+      "expected": {
+        "post[description]": "new"
+      }
+    },
+    {
+      "id": "post-edit-014",
+      "label": "tag and source reordering creates no diff",
+      "source": {
+        "file": "lib/post/data/editing.dart",
+        "line": 52,
+        "basis": "source-derived-vector"
+      },
+      "operation": "toForm",
+      "input": {
+        "post": {
+          "tags": {
+            "general": [
+              "solo"
+            ],
+            "artist": [
+              "tester"
+            ]
+          },
+          "rating": "s",
+          "description": "old",
+          "sources": [
+            "https://a",
+            "https://b"
+          ],
+          "parentId": null
+        },
+        "edit": {
+          "tags": [
+            "tester",
+            "solo"
+          ],
+          "rating": "s",
+          "description": "old",
+          "sources": [
+            "https://b",
+            "https://a"
+          ],
+          "parentId": null,
+          "editReason": null
+        }
+      },
+      "expected": null
+    }
+  ]
+}

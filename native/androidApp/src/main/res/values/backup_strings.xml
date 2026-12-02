@@ -1,0 +1,23 @@
+<resources>
+    <string name="backup_title">Backup and restore</string>
+    <string name="backup_description">Save this native Android app’s accounts, preferences, follows, history and task records. Media, credentials, folder permissions and privacy settings are excluded.</string>
+    <string name="backup_export">Export backup</string>
+    <string name="backup_import">Restore backup</string>
+    <string name="backup_exported">Backup exported.</string>
+    <string name="backup_preview">Review replacement</string>
+    <string name="backup_replace_counts">Replace %1$s, %2$s, %3$s and %4$s on this device.</string>
+    <string name="backup_incoming_counts">Import %1$s, %2$s, %3$s and %4$s from the backup.</string>
+    <string name="backup_reauthenticate">Sign in and choose a download folder again. Unfinished tasks stay paused until you review them. Unknown remote results must be checked before Retry. Existing PIN, device authentication and privacy preferences stay unchanged.</string>
+    <string name="backup_restore">Replace records</string>
+    <string name="backup_restoring">Restoring records…</string>
+    <string name="backup_finalizing">Finishing restored settings…</string>
+    <string name="backup_invalid">This is not a valid native Android backup. No records were replaced.</string>
+    <string name="backup_newer">This backup needs a newer app version. No records were replaced.</string>
+    <string name="backup_storage">The backup could not be read or saved. Check the file and available storage.</string>
+    <string name="backup_finish_failed">The new records are saved. Settings still need to finish; retry safely to complete the same restore.</string>
+    <string name="backup_storage_unavailable">Local storage is unavailable</string>
+    <plurals name="backup_account_count"><item quantity="one">%1$d account</item><item quantity="other">%1$d accounts</item></plurals>
+    <plurals name="backup_follow_count"><item quantity="one">%1$d follow</item><item quantity="other">%1$d follows</item></plurals>
+    <plurals name="backup_history_count"><item quantity="one">%1$d history entry</item><item quantity="other">%1$d history entries</item></plurals>
+    <plurals name="backup_task_count"><item quantity="one">%1$d task record</item><item quantity="other">%1$d task records</item></plurals>
+</resources>

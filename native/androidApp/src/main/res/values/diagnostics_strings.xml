@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diagnostics_title">Diagnostics</string>
+    <string name="diagnostics_open">Open logs</string>
+    <string name="diagnostics_saved">Saved logs</string>
+    <string name="diagnostics_live">Live logs</string>
+    <string name="diagnostics_levels">Levels</string>
+    <string name="diagnostics_search">Search loaded entries</string>
+    <string name="diagnostics_select_all">Select all</string>
+    <string name="diagnostics_clear_selection">Clear selection (%1$d)</string>
+    <string name="diagnostics_copy_visible">Copy visible entries</string>
+    <string name="diagnostics_copy_selected">Copy selected entries</string>
+    <string name="diagnostics_export_visible">Export visible entries</string>
+    <string name="diagnostics_export_selected">Export selected entries</string>
+    <string name="diagnostics_persistence_failed">Recent log entries could not be saved. The app will retry.</string>
+    <string name="diagnostics_empty">No matching log entries</string>
+    <string name="diagnostics_load_earlier">Load earlier entries</string>
+    <string name="diagnostics_loading_earlier">Loading earlier entries…</string>
+    <string name="diagnostics_new_entries">Show new entries</string>
+    <string name="diagnostics_newest">Jump to newest</string>
+    <string name="diagnostics_verbose">Verbose logging</string>
+    <string name="diagnostics_recording">Recording %1$s and above</string>
+    <string name="diagnostics_failed">The log operation could not be completed.</string>
+    <string name="diagnostics_files_empty">No saved logs</string>
+    <string name="diagnostics_file_current">%1$s · Current session</string>
+    <string name="diagnostics_delete_selected">Delete selected (%1$d)</string>
+    <string name="diagnostics_delete_message">This permanently removes the selected saved logs. New events will use a new file if the current session is deleted.</string>
+    <string name="diagnostics_developer">Developer options</string>
+    <string name="diagnostics_preferences_failed">The preference could not be saved.</string>
+    <string name="diagnostics_ok">OK</string>
+    <string name="diagnostics_delete">Delete</string>
+    <plurals name="diagnostics_delete_confirmation">
+        <item quantity="one">Delete %1$d saved log?</item>
+        <item quantity="other">Delete %1$d saved logs?</item>
+    </plurals>
+    <string name="diagnostics_level_trace">TRACE</string>
+    <string name="diagnostics_level_debug">DEBUG</string>
+    <string name="diagnostics_level_info">INFO</string>
+    <string name="diagnostics_level_warn">WARN</string>
+    <string name="diagnostics_level_error">ERROR</string>
+</resources>

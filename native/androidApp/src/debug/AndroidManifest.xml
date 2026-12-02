@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Test-only loopback HTTP server for API and challenge bridge probes. -->
+    <application android:networkSecurityConfig="@xml/debug_network_security_config">
+        <activity android:name=".probe.MediaProbeActivity" android:exported="false" />
+    </application>
+</manifest>

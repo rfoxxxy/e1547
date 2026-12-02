@@ -1,0 +1,11 @@
+<resources>
+    <string name="theme_amoled">AMOLED</string>
+    <string name="theme_blue">Blue</string>
+    <string name="settings_reading">Browsing</string>
+    <string name="settings_home_tags">Home tags</string>
+    <string name="settings_home_tags_empty">All posts</string>
+    <string name="settings_page_size">Posts per page</string>
+    <string name="settings_positive_number">Enter a positive whole number.</string>
+    <string name="settings_beta">Include beta updates</string>
+    <string name="settings_beta_unconfigured">No native update service is configured.</string>
+</resources>

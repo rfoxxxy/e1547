@@ -1,0 +1,6 @@
+xcuserdata/
+.build/
+DerivedData/
+*.xcresult/
+*.ipa
+*.dSYM/
