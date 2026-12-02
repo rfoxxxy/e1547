@@ -94,10 +94,16 @@ class Device:
 def instrument(device, output, name, filters, expected_only=None):
     log = output / (name + ".log")
     print(f"Running {name}; instrumentation log: {log}", flush=True)
+    started = device.run("shell", "date '+%m-%d %H:%M:%S.000'").strip()
     code = device.run("shell", "am", "instrument", "-w", "-r", *filters, RUNNER, log=log)
     result = {"phase": name, "log": str(log), **parse_instrumentation(log.read_text(), code)}
     if expected_only and (result["passed"] != 1 or [row["test"] for row in result["tests"]] != [expected_only]):
         result["success"] = False
+    if not result["success"]:
+        # Device log of this phase only, for diagnosing failures on CI emulators.
+        logcat = output / (name + "-logcat.txt")
+        device.run("logcat", "-d", "-v", "threadtime", "-T", started, log=logcat)
+        result["logcat"] = str(logcat)
     print(f"{name}: {result['passed']} passed, {result['failed']} failed, {result['skipped']} skipped; "
           f"{'PASS' if result['success'] else 'FAIL/incomplete'}", flush=True)
     return result

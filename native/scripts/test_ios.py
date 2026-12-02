@@ -62,6 +62,11 @@ def main():
         (destination / "summary.json").write_text(json.dumps(report, indent=2) + "\n")
         print(f"Test results: {destination}")
         if result.returncode:
+            # Name the failures in the console; the result bundle itself is too large to fetch for that.
+            failures = [line.strip() for line in log.read_text(errors="replace").splitlines()
+                        if ("error: -[" in line or "' failed (" in line) and "Test" in line]
+            for line in dict.fromkeys(failures):
+                print(line[:400])
             raise SystemExit(result.returncode)
         summary = report.get("tests", {})
         if summary.get("failedTests", 0):

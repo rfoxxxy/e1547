@@ -214,7 +214,7 @@ private fun FollowEditor(row: SavedExpressionRecord?, bookmark: Boolean, saving:
     val title = rememberTextFieldState(row?.title.orEmpty())
     var type by rememberSaveable { mutableStateOf(row?.type ?: if (bookmark) SavedExpressionType.BOOKMARK else SavedExpressionType.UPDATE) }
     // Fully expanded with scrollable fields so Save stays reachable on short screens and above the keyboard.
-    ModalBottomSheet(onDismissRequest = { if (!saving) onDismiss() }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+    ModalBottomSheet(onDismissRequest = { if (!saving) onDismiss() }, sheetState = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded))) {
         Column {
             Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).fillMaxWidth().padding(20.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -237,7 +237,7 @@ private fun FollowListsEditor(rows: List<SavedExpressionRecord>, saving: Boolean
     val notify = rememberTextFieldState(rows.filter { it.type == SavedExpressionType.NOTIFY }.joinToString("\n") { it.expression })
     val update = rememberTextFieldState(rows.filter { it.type == SavedExpressionType.UPDATE }.joinToString("\n") { it.expression })
     val bookmark = rememberTextFieldState(rows.filter { it.type == SavedExpressionType.BOOKMARK }.joinToString("\n") { it.expression })
-    ModalBottomSheet(onDismissRequest = { if (!saving) onDismiss() }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+    ModalBottomSheet(onDismissRequest = { if (!saving) onDismiss() }, sheetState = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded))) {
         Column(Modifier.fillMaxHeight(0.9f)) {
             LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 item { Text(stringResource(R.string.follow_edit_lists), style = MaterialTheme.typography.titleLarge) }

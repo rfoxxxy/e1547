@@ -57,7 +57,8 @@ data class PrivacyState(
     private var preferenceJob: Job? = null
 
     fun initialize() {
-        if (loaded || loadJob?.isActive == true) return
+        // A failed load publishes its error before its job completes; a retry in that window must still run.
+        if (loaded || loadJob?.isActive == true && mutableState.value.loading) return
         cancelAuthentication()
         mutableState.update { it.copy(loading = true, locked = true, error = null) }
         loadJob = scope.launch {

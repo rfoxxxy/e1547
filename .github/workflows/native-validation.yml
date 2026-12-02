@@ -127,5 +127,11 @@ jobs:
           name: ios-p0
           path: |
             native/artifacts/
-            native/iosApp/DerivedData/Logs/Test/
+            !native/artifacts/**/*.xcresult
             native/shared-api/build/test-results/
+      - uses: actions/upload-artifact@v7.0.2
+        if: failure()
+        with:
+          name: ios-p0-results
+          retention-days: 3
+          path: native/artifacts/**/*.xcresult
