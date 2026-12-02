@@ -8,6 +8,8 @@ import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -211,9 +213,11 @@ private fun FollowEditor(row: SavedExpressionRecord?, bookmark: Boolean, saving:
     val expression = rememberTextFieldState(row?.expression.orEmpty())
     val title = rememberTextFieldState(row?.title.orEmpty())
     var type by rememberSaveable { mutableStateOf(row?.type ?: if (bookmark) SavedExpressionType.BOOKMARK else SavedExpressionType.UPDATE) }
-    ModalBottomSheet(onDismissRequest = { if (!saving) onDismiss() }) {
+    // Fully expanded with scrollable fields so Save stays reachable on short screens and above the keyboard.
+    ModalBottomSheet(onDismissRequest = { if (!saving) onDismiss() }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column {
-            Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).fillMaxWidth().padding(20.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(stringResource(R.string.follow_edit), style = MaterialTheme.typography.titleLarge)
                 OutlinedTextField(state = expression, label = { Text(stringResource(R.string.follow_expression)) }, modifier = Modifier.fillMaxWidth(), enabled = !saving)
                 if (!FollowRules.isSingle(expression.text.toString())) OutlinedTextField(state = title, label = { Text(stringResource(R.string.follow_title)) }, modifier = Modifier.fillMaxWidth(), enabled = !saving)
@@ -233,7 +237,7 @@ private fun FollowListsEditor(rows: List<SavedExpressionRecord>, saving: Boolean
     val notify = rememberTextFieldState(rows.filter { it.type == SavedExpressionType.NOTIFY }.joinToString("\n") { it.expression })
     val update = rememberTextFieldState(rows.filter { it.type == SavedExpressionType.UPDATE }.joinToString("\n") { it.expression })
     val bookmark = rememberTextFieldState(rows.filter { it.type == SavedExpressionType.BOOKMARK }.joinToString("\n") { it.expression })
-    ModalBottomSheet(onDismissRequest = { if (!saving) onDismiss() }) {
+    ModalBottomSheet(onDismissRequest = { if (!saving) onDismiss() }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(Modifier.fillMaxHeight(0.9f)) {
             LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 item { Text(stringResource(R.string.follow_edit_lists), style = MaterialTheme.typography.titleLarge) }

@@ -90,12 +90,28 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6.4.0
       - name: Native API frameworks and common tests
         run: native/scripts/gradle.sh :shared-api:iosSimulatorArm64Test :shared-api:linkDebugFrameworkIosSimulatorArm64 :shared-api:linkDebugFrameworkIosArm64
+      - name: Pick an existing iOS 27 iPhone simulator
+        id: sim
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, subprocess
+          devices = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "--json"]))["devices"]
+          version = lambda key: [int(part) for part in key.rsplit("iOS-", 1)[1].split("-")]
+          for key in sorted((k for k in devices if ".iOS-27-" in k), key=version, reverse=True):
+              phones = sorted((d for d in devices[key] if d["name"].startswith("iPhone")), key=lambda d: (d["name"] != "iPhone 17 Pro", d["name"]))
+              if phones:
+                  print("runtime=" + ".".join(map(str, version(key))))
+                  print("id=" + phones[0]["udid"])
+                  break
+          else:
+              raise SystemExit("No iPhone simulator on an iOS 27 runtime")
+          PY
       - name: Swift 6 bridge, media and WebKit tests
-        run: python3 native/scripts/test_ios.py --runtime 27.0
+        run: python3 native/scripts/test_ios.py --runtime ${{ steps.sim.outputs.runtime }} --simulator-id ${{ steps.sim.outputs.id }}
       - name: English String Catalog coverage
         run: python3 native/iosApp/scripts/check_strings.py
       - name: Native editor and browser recovery UI
-        run: python3 native/scripts/test_ios.py --runtime 27.0 --scheme E1547-UI
+        run: python3 native/scripts/test_ios.py --runtime ${{ steps.sim.outputs.runtime }} --simulator-id ${{ steps.sim.outputs.id }} --scheme E1547-UI
       - name: Compile device target without signing or installation
         env:
           SKIP_KOTLIN_BUILD: "YES"
