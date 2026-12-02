@@ -239,13 +239,14 @@ private fun FollowListsEditor(rows: List<SavedExpressionRecord>, saving: Boolean
     val bookmark = rememberTextFieldState(rows.filter { it.type == SavedExpressionType.BOOKMARK }.joinToString("\n") { it.expression })
     ModalBottomSheet(onDismissRequest = { if (!saving) onDismiss() }, sheetState = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded))) {
         Column(Modifier.fillMaxHeight(0.9f)) {
-            LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                item { Text(stringResource(R.string.follow_edit_lists), style = MaterialTheme.typography.titleLarge) }
-                item { Text(stringResource(R.string.follow_lines_hint)) }
-                items(listOf(R.string.follow_notify to notify, R.string.follow_subscribe to update, R.string.nav_bookmarks to bookmark)) { (title, state) ->
+            // A plain scrolling column: a lazy list could drop the field being edited when the keyboard shrinks it.
+            Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Text(stringResource(R.string.follow_edit_lists), style = MaterialTheme.typography.titleLarge)
+                Text(stringResource(R.string.follow_lines_hint))
+                listOf(R.string.follow_notify to notify, R.string.follow_subscribe to update, R.string.nav_bookmarks to bookmark).forEach { (title, state) ->
                     OutlinedTextField(state = state, label = { Text(stringResource(title)) }, modifier = Modifier.fillMaxWidth().heightIn(min = 140.dp, max = 240.dp), enabled = !saving)
                 }
-                error?.let { item { Text(stringResource(R.string.error_storage), color = MaterialTheme.colorScheme.error) } }
+                error?.let { Text(stringResource(R.string.error_storage), color = MaterialTheme.colorScheme.error) }
             }
             FlowActions(R.string.action_save, true, saving, onDismiss) { onSave(mapOf(SavedExpressionType.NOTIFY to notify.text.lines(), SavedExpressionType.UPDATE to update.text.lines(), SavedExpressionType.BOOKMARK to bookmark.text.lines())) }
         }

@@ -86,11 +86,9 @@ class FollowManagementTest {
         compose.onAllNodesWithContentDescription("Subscription actions")[0].performClick()
         compose.onNodeWithText("Edit lists").performClick()
         compose.onNodeWithText("Notify").performTextReplacement("")
-        // Short screens compose later list fields only after scrolling, as a user would.
-        compose.onNode(hasScrollToIndexAction() and hasAnyAncestor(isDialog())).performScrollToNode(hasText("Subscribe"))
-        compose.onNodeWithText("Subscribe").performTextReplacement("bird\nwolf score:>10")
-        compose.onNode(hasScrollToIndexAction() and hasAnyAncestor(isDialog())).performScrollToNode(hasText("Bookmarks"))
-        compose.onNodeWithText("Bookmarks").performTextReplacement("cat rating:s\npool:123")
+        // Short screens show the later fields only after scrolling, as a user would.
+        compose.onNodeWithText("Subscribe").performScrollTo().performTextReplacement("bird\nwolf score:>10")
+        compose.onNodeWithText("Bookmarks").performScrollTo().performTextReplacement("cat rating:s\npool:123")
         compose.onNodeWithText("Save").performClick()
         awaitRows { dao.all(owner).map { it.expression }.toSet() == setOf("bird", "wolf score:>10", "cat rating:s", "pool:123") }
         val first = requireNotNull(dao.find(owner, "cat rating:s"))
